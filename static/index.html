@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Live multilingual speech transcription and a searchable transcript history.">
+  <title>Procucev | Speech to Text</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js?v=2" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true">P</span>procucev<span class="brand-sub">speech studio</span></a><span class="local-badge">Runs locally</span></header>
+    <section class="intro"><p class="eyebrow">SPEAK. CAPTURE. KEEP.</p><h1>Your words, written down.</h1><p>Capture a thought in Hindi, English, or a little of both.</p></section>
+    <section class="workspace" aria-label="Live transcription">
+      <div class="panel-heading"><div><span class="eyebrow">LIVE TRANSCRIPTION</span><h2>A space for your voice</h2></div><span id="recording-state" class="pill">Ready</span></div>
+      <div class="recorder">
+        <div class="audio-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span id="timer" class="timer">00:00</span>
+        <div class="record-buttons"><button id="record" class="button primary" disabled><span aria-hidden="true" class="record-dot"></span>Start recording</button><button id="stop" class="button" disabled>Stop</button></div>
+        <p id="status" class="status" role="status" aria-live="polite">Loading the speech model. The first download may take a few minutes.</p>
+        <div class="language-row"><label for="language">Speech language</label><select id="language"><option value="hi" selected>Hindi / Hinglish</option><option value="auto">Detect language automatically</option><option value="en">English</option></select></div>
+      </div>
+      <div class="transcript-area"><div class="field-heading"><label for="live-text">Your transcript</label><span id="word-count">0 words</span></div><textarea id="live-text" placeholder="Your words will appear here as you speak. You can also type or edit a transcript."></textarea>
+        <div class="save-row"><label class="sr-only" for="title">Recording title</label><input id="title" placeholder="Give this recording a title" maxlength="120"><button id="save" class="button primary">Save transcript</button></div>
+      </div>
+      <div class="panel-footer"><span>Open-source faster-whisper</span><span>Updates in 4-second chunks, plus processing time</span></div>
+    </section>
+    <section class="history-section" aria-labelledby="history-heading"><div class="history-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h2 id="history-heading">Transcription history <span id="history-count">0</span></h2></div><label class="search"><span class="sr-only">Search transcripts</span><input id="search" type="search" placeholder="Search your transcripts"></label></div><p id="history-notice" role="status" aria-live="polite"></p><div id="history-list"></div></section>
+    <footer class="page-footer">Audio is processed on this server. Saved text stays in SQLite. <span>Procucev AI hiring assignment</span></footer>
+  </main>
+  <dialog id="edit-dialog"><form id="edit-form"><div class="dialog-heading"><h2>Edit transcript</h2><button id="close-edit" type="button" class="icon-button" aria-label="Close edit dialog">&times;</button></div><label for="edit-title">Title</label><input id="edit-title" maxlength="120" required><label for="edit-text">Transcript</label><textarea id="edit-text" required></textarea><p id="edit-error" class="error" role="alert"></p><div class="dialog-actions"><button type="submit" class="button primary">Save changes</button></div></form></dialog>
+  <dialog id="delete-dialog"><h2>Delete this transcript?</h2><p>This permanently removes the saved text from your history.</p><p id="delete-error" class="error" role="alert"></p><div class="dialog-actions"><button id="cancel-delete" class="button">Keep transcript</button><button id="confirm-delete" class="button danger">Delete transcript</button></div></dialog>
+</body>
+</html>
+
